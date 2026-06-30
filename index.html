@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>双双 💕 小傻贤</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;600;700&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Noto Serif SC','Georgia',serif;
+  background:#faf5f0;color:#4a3a3a;overflow-x:hidden;
+}
+
+/* ─── Nav ─── */
+nav{
+  position:fixed;top:0;width:100%;z-index:100;
+  background:rgba(250,245,240,0.85);backdrop-filter:blur(20px);
+  border-bottom:1px solid rgba(200,180,170,0.12);padding:0 2rem;
+}
+nav .inner{
+  max-width:1000px;margin:0 auto;display:flex;
+  justify-content:space-between;align-items:center;height:68px;
+}
+nav .logo{font-size:1.1rem;color:#c4958a;letter-spacing:4px;font-weight:300}
+nav .logo span{color:#d4a89a;font-weight:600}
+nav .links{display:flex;gap:2rem;list-style:none}
+nav .links a{text-decoration:none;color:#8a7a72;font-size:.85rem;letter-spacing:2px;transition:color .3s;position:relative}
+nav .links a:hover{color:#c4958a}
+nav .links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:#d4a89a;transition:width .4s}
+nav .links a:hover::after{width:100%}
+
+/* ─── Hero ─── */
+.hero{
+  min-height:100vh;display:flex;align-items:center;justify-content:center;
+  text-align:center;padding:80px 20px 40px;
+  background:linear-gradient(180deg,#faf5f0 0%,#f5ece6 50%,#f0e4dc 100%);
+  position:relative;overflow:hidden;
+}
+.hero .bg-text{
+  position:absolute;font-size:18vw;color:rgba(200,180,170,0.06);
+  font-weight:700;top:50%;left:50%;transform:translate(-50%,-50%);
+  pointer-events:none;letter-spacing:20px;white-space:nowrap;
+}
+.hero .heart{font-size:2.5rem;animation:pulse 2s ease-in-out infinite;display:block;margin-bottom:16px}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
+.hero h1{font-size:3.2rem;font-weight:300;letter-spacing:8px;color:#4a3a3a;margin-bottom:8px}
+.hero h1 .name{color:#c4958a;font-weight:600}
+.hero .divider-heart{color:#d4a89a;font-size:1.4rem;margin:16px 0;letter-spacing:12px;opacity:.6}
+.hero .sub{font-size:1.1rem;color:#aa9a92;letter-spacing:6px;font-weight:300;margin-bottom:40px}
+.hero .stats{display:flex;justify-content:center;gap:40px;flex-wrap:wrap}
+.hero .stat{text-align:center}
+.hero .stat .num{font-size:2rem;font-weight:600;color:#c4958a;letter-spacing:2px}
+.hero .stat .label{font-size:.75rem;color:#baaaa2;letter-spacing:3px;margin-top:2px}
+.hero .scroll-down{
+  position:absolute;bottom:30px;left:50%;transform:translateX(-50%);
+  font-size:.75rem;color:#baaaa2;letter-spacing:3px;animation:bounce 2s infinite;
+  cursor:pointer;
+}
+@keyframes bounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(8px)}}
+
+/* ─── Section ─── */
+section{padding:80px 20px;max-width:900px;margin:0 auto}
+.section-title{text-align:center;margin-bottom:50px}
+.section-title .emoji{font-size:1.8rem;display:block;margin-bottom:8px}
+.section-title h2{font-size:1.6rem;font-weight:300;letter-spacing:6px;color:#4a3a3a}
+.section-title .line{width:40px;height:1.5px;background:linear-gradient(90deg,transparent,#d4a89a,transparent);margin:12px auto 0}
+
+/* ─── About ─── */
+.about-content{display:grid;grid-template-columns:1fr 1fr;gap:40px;text-align:center}
+.about-card{
+  background:#fff;border-radius:20px;padding:36px 28px;
+  box-shadow:0 4px 24px rgba(0,0,0,0.04);transition:all .4s;
+  border:1px solid rgba(200,180,170,0.08);
+}
+.about-card:hover{transform:translateY(-4px);box-shadow:0 8px 40px rgba(0,0,0,0.06)}
+.about-card .av{
+  width:72px;height:72px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:2.2rem;margin:0 auto 16px;
+}
+.about-card:nth-child(1) .av{background:linear-gradient(135deg,#f5d0c8,#e8b8a8)}
+.about-card:nth-child(2) .av{background:linear-gradient(135deg,#d0e0d8,#b8d0c8)}
+.about-card h3{font-size:1.1rem;font-weight:600;letter-spacing:3px;margin-bottom:8px}
+.about-card .tag{font-size:.75rem;color:#c4958a;letter-spacing:2px;margin-bottom:12px}
+.about-card p{font-size:.88rem;color:#8a7a72;line-height:1.8;font-weight:300}
+
+/* ─── Timeline ─── */
+.timeline{position:relative;padding:0 20px}
+.timeline::before{content:'';position:absolute;left:50%;top:0;bottom:0;width:1px;background:linear-gradient(180deg,transparent,#d4a89a,#d4a89a,transparent)}
+.tl-item{display:flex;align-items:flex-start;margin-bottom:40px;position:relative}
+.tl-item:nth-child(odd){flex-direction:row}
+.tl-item:nth-child(even){flex-direction:row-reverse}
+.tl-item .dot{
+  position:absolute;left:50%;transform:translateX(-50%);width:12px;height:12px;
+  border-radius:50%;background:#fff;border:2px solid #d4a89a;z-index:2;top:4px;
+}
+.tl-item .content{
+  width:calc(50% - 30px);background:#fff;border-radius:14px;
+  padding:18px 22px;box-shadow:0 2px 16px rgba(0,0,0,0.04);
+  border:1px solid rgba(200,180,170,0.08);
+}
+.tl-item:nth-child(odd) .content{margin-right:auto}
+.tl-item:nth-child(even) .content{margin-left:auto}
+.tl-item .date{font-size:.75rem;color:#d4a89a;letter-spacing:2px;margin-bottom:4px}
+.tl-item h4{font-size:.95rem;font-weight:600;letter-spacing:2px;margin-bottom:4px}
+.tl-item p{font-size:.82rem;color:#8a7a72;line-height:1.6;font-weight:300}
+
+/* ─── Gallery ─── */
+.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.gallery-item{
+  aspect-ratio:1;border-radius:14px;overflow:hidden;cursor:pointer;
+  background:linear-gradient(135deg,#f5e8e2,#e8d8d0);position:relative;
+  transition:all .4s;
+}
+.gallery-item:hover{transform:scale(1.02);box-shadow:0 8px 24px rgba(0,0,0,0.08)}
+.gallery-item img{width:100%;height:100%;object-fit:cover}
+.gallery-item .caption{
+  position:absolute;bottom:0;left:0;right:0;padding:10px 14px;
+  background:linear-gradient(transparent,rgba(0,0,0,.3));color:#fff;
+  font-size:.75rem;letter-spacing:2px;opacity:0;transition:opacity .4s;
+}
+.gallery-item:hover .caption{opacity:1}
+
+/* ─── Love Notes ─── */
+.notes{text-align:center;max-width:600px;margin:0 auto}
+.notes .quote{
+  font-style:italic;font-size:1.1rem;color:#8a7a72;line-height:2;
+  padding:20px 0;min-height:100px;
+}
+.notes .quote::before{content:'\201C';font-size:2rem;color:#d4a89a;margin-right:4px}
+.notes .quote::after{content:'\201D';font-size:2rem;color:#d4a89a;margin-left:4px}
+.notes .refresh{background:none;border:1px solid rgba(200,180,170,0.2);border-radius:10px;padding:8px 20px;color:#baaaa2;font-size:.8rem;cursor:pointer;transition:all .3s;font-family:inherit;letter-spacing:2px}
+.notes .refresh:hover{background:rgba(200,180,170,0.06);color:#8a7a72}
+
+/* ─── Footer ─── */
+footer{text-align:center;padding:40px 20px;color:#baaaa2;font-size:.75rem;letter-spacing:4px}
+footer .big{font-size:1rem;margin-bottom:8px}
+
+/* ─── Particles ─── */
+#particles{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:-1}
+
+/* ─── Responsive ─── */
+@media(max-width:680px){
+  nav .links{display:none}
+  .hero h1{font-size:2.2rem}
+  .hero .stats{gap:20px}
+  .hero .stat .num{font-size:1.5rem}
+  .about-content{grid-template-columns:1fr}
+  .gallery-grid{grid-template-columns:repeat(2,1fr)}
+  .tl-item .content{width:calc(100% - 30px)}
+  .tl-item:nth-child(even){flex-direction:row}
+  .tl-item:nth-child(even) .content{margin-left:0;margin-right:auto}
+}
+</style>
+</head>
+<body>
+
+<canvas id="particles"></canvas>
+
+<nav><div class="inner">
+  <div class="logo"><span>双双</span>·小傻贤</div>
+  <ul class="links">
+    <li><a href="#about">关于</a></li>
+    <li><a href="#story">时光</a></li>
+    <li><a href="#gallery">瞬间</a></li>
+  </ul>
+</div></nav>
+
+<section class="hero">
+  <div class="bg-text">LOVE</div>
+  <div>
+    <span class="heart">💕</span>
+    <h1><span class="name">双双</span> · <span class="name">小傻贤</span></h1>
+    <div class="divider-heart">✦ ✦ ✦</div>
+    <div class="sub">温柔有光 · 岁月安好</div>
+    <div class="stats">
+      <div class="stat"><div class="num" id="daysCount">--</div><div class="label">天在一起</div></div>
+      <div class="stat"><div class="num" id="memoriesCount">0</div><div class="label">份记忆</div></div>
+      <div class="stat"><div class="num">∞</div><div class="label">爱意</div></div>
+    </div>
+  </div>
+  <div class="scroll-down" onclick="document.getElementById('about').scrollIntoView()">⌄ 向下滑动 ⌄</div>
+</section>
+
+<section id="about">
+  <div class="section-title"><span class="emoji">💑</span><h2>关 于 我 们</h2><div class="line"></div></div>
+  <div class="about-content">
+    <div class="about-card">
+      <div class="av">🦌</div>
+      <h3>小傻贤</h3>
+      <div class="tag">✧ 温柔笨蛋 ✧</div>
+      <p>一个有时候会犯傻<br>但一直在努力变好的人<br>想把世界上所有的温柔都给双双</p>
+    </div>
+    <div class="about-card">
+      <div class="av">🌸</div>
+      <h3>双双</h3>
+      <div class="tag">✧ 心尖上的人 ✧</div>
+      <p>笑起来最好看的人<br>值得被全世界温柔以待<br>是小傻贤的小太阳🌞</p>
+    </div>
+  </div>
+</section>
+
+<section id="story">
+  <div class="section-title"><span class="emoji">📖</span><h2>时 光 脚 印</h2><div class="line"></div></div>
+  <div class="timeline" id="timeline"></div>
+</section>
+
+<section id="gallery">
+  <div class="section-title"><span class="emoji">📷</span><h2>温 柔 瞬 间</h2><div class="line"></div></div>
+  <div class="gallery-grid" id="galleryGrid"></div>
+</section>
+
+<section>
+  <div class="section-title"><span class="emoji">💌</span><h2>写 给 你</h2><div class="line"></div></div>
+  <div class="notes">
+    <div class="quote" id="loveQuote"></div>
+    <button class="refresh" onclick="nextQuote()">换一句 ✦</button>
+  </div>
+</section>
+
+<footer>
+  <div class="big">💕</div>
+ 双双 · 小傻贤<br>
+  <span style="font-size:.6rem;opacity:.6">bakertsryan.top</span>
+</footer>
+
+<script>
+// ═══ Count Days ═══
+(function(){
+  var start = new Date('2024-06-23');
+  var today = new Date();
+  var diff = Math.floor((today - start) / (1000*60*60*24));
+  document.getElementById('daysCount').textContent = diff > 0 ? diff : '--';
+})();
+
+// ═══ Timeline ═══
+var timelineEvents = [
+  {date:'2024.06',title:'💕 初次相遇',text:'世界那么大，我们却遇见了。'},
+  {date:'2024.07',title:'🌸 第一次约会',text:'你笑起来的样子，比花还好看。'},
+  {date:'2024.08',title:'🎂 第一个生日',text:'要陪你过每一个生日。'},
+  {date:'2024.12',title:'❄️ 一起看雪',text:'手牵手走过冬天，就不冷了。'},
+  {date:'2025.06',title:'🎉 一周年',text:'一年了，还是好喜欢你。'},
+  {date:'2026.06',title:'💍 未来的路',text:'还要一起走很久很久。'}
+];
+
+(function(){
+  var tl = document.getElementById('timeline');
+  timelineEvents.forEach(function(ev){
+    var item = document.createElement('div');
+    item.className = 'tl-item';
+    item.innerHTML = '<div class=\"dot\"></div><div class=\"content\"><div class=\"date\">'+ev.date+'</div><h4>'+ev.title+'</h4><p>'+ev.text+'</p></div>';
+    tl.appendChild(item);
+  });
+})();
+
+// ═══ Love Quotes ═══
+var loveQuotes = [
+  '遇见你，是我这辈子最幸运的事。',
+  '温柔的人有两种，一种是温柔的，一种是你。',
+  '世界万物，唯有你最珍贵。',
+  '你眼里有星辰大海，我眼里只有你。',
+  '想陪你走过每一个春夏秋冬。',
+  '你的笑，是我最大的幸福。',
+  '爱你，是我做过最好的事。',
+  '不管世界怎么变，我对你的爱不变。',
+  '你是我的软肋，也是我的铠甲。',
+  '往后余生，风雪是你，平淡也是你。'
+];
+var qi = 0;
+function nextQuote(){
+  qi = (qi + 1) % loveQuotes.length;
+  document.getElementById('loveQuote').textContent = loveQuotes[qi];
+}
+nextQuote();
+setInterval(nextQuote, 6000);
+
+// ═══ Gallery ═══
+var galleryImages = [
+  {src:'photos/a1.jpg',caption:'🌸 花开'},
+  {src:'photos/a2.jpg',caption:'☀️ 晴天'},
+  {src:'photos/a3.jpg',caption:'🌙 夜晚'},
+];
+(function(){
+  var grid = document.getElementById('galleryGrid');
+  galleryImages.forEach(function(img,i){
+    var item = document.createElement('div');
+    item.className = 'gallery-item';
+    item.innerHTML = '<img src="'+img.src+'" alt="'+img.caption+'" loading="lazy"><div class="caption">'+img.caption+'</div>';
+    grid.appendChild(item);
+  });
+  // Fill remaining with placeholder
+  for(var i=galleryImages.length;i<6;i++){
+    var emojis = ['💕','🌟','🎵','☕','🌊','🍂'];
+    var caps = ['心动','闪耀','旋律','时光','微风','秋意'];
+    var item = document.createElement('div');
+    item.className = 'gallery-item';
+    item.style.cssText = 'display:flex;align-items:center;justify-content:center;font-size:2.5rem;background:linear-gradient(135deg,#f5ece6,#ece0d8)';
+    item.innerHTML = '<span>'+emojis[i-3]+'</span><div class="caption">'+caps[i-3]+'</div>';
+    grid.appendChild(item);
+  }
+})();
+
+// ═══ Particles ═══
+(function(){
+  var canvas = document.getElementById('particles');
+  var ctx = canvas.getContext('2d');
+  var arr = [];
+  function resize(){canvas.width=window.innerWidth;canvas.height=window.innerHeight}
+  resize();window.addEventListener('resize',resize);
+  for(var i=0;i<40;i++){
+    arr.push({
+      x:Math.random()*canvas.width,y:Math.random()*canvas.height,
+      s:Math.random()*2+1,sx:(Math.random()-0.5)*0.2,sy:(Math.random()-0.5)*0.2,
+      o:Math.random()*0.2+0.05,h:Math.random()*20+340
+    });
+  }
+  (function anim(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    arr.forEach(function(p){
+      p.x+=p.sx;p.y+=p.sy;
+      if(p.x<0)p.x=canvas.width;if(p.x>canvas.width)p.x=0;
+      if(p.y<0)p.y=canvas.height;if(p.y>canvas.height)p.y=0;
+      ctx.fillStyle='hsla('+p.h+',40%,75%,'+p.o+')';
+      ctx.beginPath();ctx.arc(p.x,p.y,p.s,0,Math.PI*2);ctx.fill();
+    });
+    requestAnimationFrame(anim);
+  })();
+})();
+
+// Load memories count
+try{var m=JSON.parse(localStorage.getItem('xx_moments')||'[]');document.getElementById('memoriesCount').textContent=m.length}catch(e){}
+</script>
+</body>
+</html>
